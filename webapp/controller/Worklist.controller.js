@@ -13,6 +13,8 @@ sap.ui.define([
 	function (BaseController, JSONModel, Filter, FilterOperator, MessageToast, MessageBox, formatter) {
 		"use strict";
 
+		const STOCK_REORDER_AMOUNT = 5;
+
 		return BaseController.extend("project1.controller.Worklist", {
 
 			formatter: formatter,
@@ -275,7 +277,7 @@ sap.ui.define([
 					const oContext = oItem.getBindingContext();
 
 					oModel.update(oContext.getPath(), {
-						UnitsInStock: (oContext.getProperty("UnitsInStock") || 0) + 5
+						UnitsInStock: (oContext.getProperty("UnitsInStock") || 0) + STOCK_REORDER_AMOUNT
 					}, { groupId: "changes" });
 				});
 
